@@ -1,15 +1,16 @@
-SKILLS_SRC := $(shell pwd)/skills
 PROJECT_SKILLS_DIR := $(shell pwd)/.claude/skills
-GLOBAL_SKILLS_DIR := $(HOME)/.claude/skills
 
-.PHONY: install-project install-global
+.PHONY: install install-project install-global install-claude install-codex
 
 install-project:
-	mkdir -p $(PROJECT_SKILLS_DIR)
-	cp -r $(SKILLS_SRC)/. $(PROJECT_SKILLS_DIR)/
-	@echo "Skills installed to $(PROJECT_SKILLS_DIR)"
+	CLAUDE_SKILLS_DIR=$(PROJECT_SKILLS_DIR) ./install.sh --claude
 
-install-global:
-	mkdir -p $(GLOBAL_SKILLS_DIR)
-	cp -r $(SKILLS_SRC)/. $(GLOBAL_SKILLS_DIR)/
-	@echo "Skills installed to $(GLOBAL_SKILLS_DIR)"
+install: install-global
+
+install-global: install-codex install-claude
+
+install-claude:
+	./install.sh --claude
+
+install-codex:
+	./install.sh --codex
